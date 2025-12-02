@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Login Page</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="rsc/css/bootstrap.min.css">
+
+    <style>
+        /* Coffee Color Palette */
+        :root {
+            --coffee-dark: #5a2d0c;
+            --coffee-medium: #8c5632;
+            --coffee-light: #f3d9b1;
+            --coffee-bg: #f2e2c4;
+        }
+
+        body {
+            background: var(--coffee-bg);
+            font-family: "Georgia", serif;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        nav {
+            background: var(--coffee-dark) !important;
+            border-radius: 0 0 18px 18px;
+        }
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--coffee-light) !important;
+        }
+
+        /* Login box styling */
+        .login-box {
+            max-width: 450px;
+            background: #ffeccb;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h3 {
+            color: var(--coffee-dark);
+            font-weight: bold;
+        }
+
+        label {
+            color: var(--coffee-dark);
+            font-weight: 600;
+        }
+
+        input.form-control {
+            background: #fff8ed;
+            border-color: #d1b497;
+        }
+
+        /* Coffee Login Button */
+        .btn-coffee {
+            background: var(--coffee-dark);
+            color: var(--coffee-light);
+            font-weight: bold;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+        .btn-coffee:hover {
+            background: #3b1d07;
+        }
+
+        /* Error Box */
+        #errorMsg {
+            background: var(--coffee-medium);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Links */
+        a {
+            color: var(--coffee-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--coffee-dark);
+            border-radius: 18px 18px 0 0;
+        }
+        footer a {
+            color: var(--coffee-light) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-dark py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="media/logo.png" height="40" class="me-2">
+                My Login Page
+            </a>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="login-box">
+
+            <h3 class="text-center mb-4">Login</h3>
+
+            <div class="alert" id="errorMsg">
+                Please enter username and password.
+            </div>
+
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input type="text" id="username" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-coffee w-100">Login</button>
+            </form>
+
+            <div class="mt-3 text-center">
+                <a href="#">Forgot Password?</a><br>
+                <a href="#">Sign Up</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-3">
+        <div class="container text-center">
+            <p class="mb-1">© 2025 John Mark Gacusana</p>
+            <div>
+                <a href="https://www.facebook.com/share/14SeHvPAjbm/" target="_blank" class="me-3">Facebook</a>
+                <a href="https://www.tiktok.com/@_itsjiem" target="_blank" class="me-3">TikTok</a>
+                <a href="https://www.instagram.com/itsjm.acc?igsh=bm54ZDZlMXltOWRw" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="rsc/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Simple Form Validation -->
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            let user = document.getElementById("username").value.trim();
+            let pass = document.getElementById("password").value.trim();
+            let error = document.getElementById("errorMsg");
+
+            if(user === "" || pass === ""){
+                error.style.display = "block";
+            } else {
+                error.style.display = "none";
+                alert("Login Successful!");
+            }
+        });
+    </script>
+
+</body>
+</html>
